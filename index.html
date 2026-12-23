@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sıfırdan Sakarya: ücretsiz 3D şehir kurma oyunu</title>
+<meta name="description" content="Bomboş Sakarya’yı sıfırdan kur: 16 ilçe, gerçek uydu haritası, 70 gerçek yer, her pazar maç, 81 il arasında nüfus yarışı. Ücretsiz, tarayıcıda, üyeliksiz.">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Sıfırdan Sakarya">
+<meta property="og:title" content="Sıfırdan Sakarya"><meta property="og:description" content="Bomboş Sakarya’yı sıfırdan kur: 16 ilçe, gerçek uydu haritası, 70 gerçek yer, her pazar maç, 81 il arasında nüfus yarışı. Ücretsiz, tarayıcıda, üyeliksiz.">
+<meta property="og:url" content="https://ismailkagankokyar8-art.github.io/sifirdan-sakarya/"><meta property="og:image" content="https://ismailkagankokyar8-art.github.io/sifirdan-sakarya/kapak.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#062e18">
+<link rel="icon" type="image/png" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-192.png"><link rel="manifest" href="uygulama.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sıfırdan Sakarya">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="ikonlar"></defs></svg>
+<div id="kok">
+  <canvas id="tuval" aria-label="Sakarya haritası. Sürükleyerek gez, iki parmakla yakınlaş."></canvas>
+  <div id="etiketler"></div>
+  <div id="balonlar"></div>
+  <div id="isaretler"></div>
+  <div id="simsek" aria-hidden="true"></div>
+
+  <header id="ust" hidden>
+    <div class="satir">
+      <button class="pil" id="bPara" aria-label="Bütçe"><svg><use href="#i-para"/></svg><span><b id="yPara">0</b><small id="yNet"></small></span></button>
+      <button class="pil" id="bNuf" aria-label="Nüfus"><svg><use href="#i-insan"/></svg><span><b id="yNuf">0</b><small id="yNufAd">Sakarya</small></span></button>
+      <button class="pil" id="bRef" aria-label="Mutluluk"><svg><use href="#i-yuz"/></svg><span><b id="yRef">0</b><small id="yRefAd">mutluluk</small></span></button>
+    </div>
+    <div class="satir iki">
+      <button id="gorevKart"><svg><use href="#i-gorev"/></svg><span><b id="gAd"></b><i><u id="gCubuk"></u></i></span></button>
+      <div id="hizlar" role="group" aria-label="Oyun hızı"><button data-h="0" aria-label="Durdur"><svg><use href="#i-dur"/></svg></button><button data-h="1" aria-label="Normal hız"><svg><use href="#i-oyna"/></svg></button><button data-h="3" aria-label="Hızlı"><svg><use href="#i-hizli"/></svg></button></div>
+    </div>
+  </header>
+
+  <aside id="sira" hidden>
+    <button id="siraAc" aria-expanded="true"><span id="siraNo">81.</span><span id="siraYazi">sıradayız</span></button>
+    <ol id="siraListe"></ol>
+    <button id="siraTum">81 ilin hepsi</button>
+  </aside>
+
+  <nav id="yan" hidden aria-label="Hızlı düğmeler">
+    <button id="bGeriAl" aria-label="Son işlemi geri al"><svg><use href="#i-geri"/></svg></button>
+    <button id="bYorum" aria-label="Halkın yorumları"><svg><use href="#i-yorum"/></svg><em id="yorumSay" hidden></em></button>
+    <button id="bBasarim" aria-label="Başarımlar"><svg><use href="#i-kupa"/></svg><em id="basSay" hidden></em></button>
+    <button id="bKatman" aria-label="Mutluluk ve trafik haritası"><svg><use href="#i-goz"/></svg></button>
+  </nav>
+
+  <div id="tarihCip" hidden><span id="tarih"></span><span id="hafta" role="img"></span></div>
+  <div id="uyari" aria-live="polite"></div>
+  <div id="konfeti" aria-hidden="true"></div>
+  <button id="odul" hidden><svg><use href="#i-kupa"/></svg><span><small>Başarım açıldı</small><b id="odulAd"></b><i id="odulYazi"></i></span></button>
+
+  <footer id="alt" hidden>
+    <div id="bilgi" hidden><span id="bilgiYazi"></span><button id="bKur" hidden></button><button id="bBirak" aria-label="Aracı bırak"><svg><use href="#i-carpi"/></svg></button></div>
+    <div id="tepsi" hidden></div>
+    <div id="dugmeler"></div>
+  </footer>
+
+  <section id="pano" hidden role="dialog" aria-modal="true" aria-labelledby="panoAd"><div id="panoIc"><h2 id="panoAd"></h2><button id="panoKapat" aria-label="Kapat"><svg><use href="#i-carpi"/></svg></button><div id="panoGovde"></div></div></section>
+
+  <button id="gzKucuk" hidden><img src="data/gundem.png" alt="Sakaryadan Gündem"><span><b id="gzKucukAd"></b><i>Gazeteyi aç</i></span><em id="gzKucukSkor"></em></button>
+  <section id="gazete" hidden role="dialog" aria-modal="true" aria-labelledby="gzBas"><article id="gzKagit">
+    <header><img src="data/gundem.png" alt="Sakaryadan Gündem" width="760" height="286"></header>
+    <div class="gzSerit"><span id="gzTarih"></span><span id="gzSayi"></span></div>
+    <h2 id="gzBas"></h2><p id="gzAlt"></p>
+    <figure><img id="gzFoto" alt="" width="900" height="560"><b id="gzSkor"></b></figure>
+    <div class="gzAltlik"><div id="gzEtki"></div><div id="gzKisa"></div></div>
+    <small>Kapatmak için dokun</small>
+  </article></section>
+
+  <div id="gecis" aria-hidden="true"><div class="bulut"></div><div id="gecisYazi"><h2></h2><p></p><small></small></div></div>
+
+  <section id="acilis">
+    <div id="isiklar" aria-hidden="true"></div>
+    <div class="logo" role="img" aria-label="Sıfırdan Sakarya"><span>Sıfırdan</span><span>Sakarya</span></div>
+    <div class="altlik"><p id="acYazi">Sakarya bomboş. 16 ilçeyi sıfırdan kur, 81 il arasında zirveye çık.</p>
+      <div id="yukCubuk"><i></i></div>
+      <button id="bOyna" disabled>Harita yükleniyor</button><button id="bYeni" hidden>Yeni oyun</button>
+      <div id="katki"><img src="data/gundem.png" alt="Sakaryadan Gündem" width="760" height="286"><span>katkılarıyla</span></div></div>
+  </section>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
